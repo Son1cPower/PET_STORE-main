@@ -30,13 +30,13 @@ export default function() {
   const resp: any = http.get('https://petstore.swagger.io/v2/pet/findByStatus?status=available');
 
 
-  check(resp, { 'status equals 200': (r) => r.status === 200 });
+  check(resp, { 'Check status equals 200': (r) => r.status === 200 });
 
 
 
 
 
-        console.log(`response Body: ${resp.body}`);
+        // console.log(`response Body: ${resp.body}`);
     
 
     const pets = JSON.parse(resp.body);

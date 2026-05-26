@@ -7,8 +7,12 @@ export class PetService extends BaseRequests {
 
 findPetsByStatus(status: 'available' | 'pending' | 'sold', params?:Params) {
 
-return this.GET(`/pet/findByStatus?status=${status}`, params);
-
-}
+return this.GET(`/v2/pet/findByStatus?status=${status}`, params);
 }
 
+}
+
+
+
+
+  
