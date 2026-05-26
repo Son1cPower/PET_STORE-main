@@ -1,0 +1,14 @@
+import { BaseRequests } from "../services/baseRequests.ts";
+import { Params } from 'k6/http';
+
+
+export class PetService extends BaseRequests {
+
+
+findPetsByStatus(status: 'available' | 'pending' | 'sold', params?:Params) {
+
+return this.GET(`/pet/findByStatus?status=${status}`, params);
+
+}
+}
+
