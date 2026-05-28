@@ -3,19 +3,23 @@ import {BASE_URL} from '../../config/frameworkConfig.ts';
 
 export class BaseRequests {
 
-constructor(protected readonly baseUrl = BASE_URL) {
+constructor(private readonly baseUrl = BASE_URL) {
 this.baseUrl = baseUrl;
 }
 
 
-GET(path: string, params?:Params) {
-return http.get(`${this.baseUrl}${path}`, params);
+protected GET(path: string, params?:Params) {
+    const res = http.get(`${this.baseUrl}${path}`, params);
+return res
 }
 
-POST(path: string, body: RequestBody | null, params?:Params) {
+protected POST(path: string, body: RequestBody | null, params?:Params) {
 return http.post(`${this.baseUrl}${path}`, body, params);
 }
 
 }
+
+
+
 
 
