@@ -10,6 +10,13 @@ export const options = {
 
 export default function() {
 
-const availablePets = stepsManager.petSteps.getPendingPets()
+const res = stepsManager.petSteps.getAvailablePets();
+const pendingPets = stepsManager.petSteps.getPendingPets();
+const soldPets = stepsManager.petSteps.getSoldPets();
 
+
+
+
+
+const petById = stepsManager.petSteps.getPetById(soldPets);
 }

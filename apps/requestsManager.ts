@@ -1,4 +1,4 @@
-import { PetService} from "../apps/services/pet.ts";
+import { PetService} from "./services/petService.ts";
 
 
 class RequestsManager {

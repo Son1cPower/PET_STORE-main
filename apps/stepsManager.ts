@@ -1,4 +1,4 @@
-import {PetSteps} from "./steps/pet.ts"
+import {PetSteps} from "./steps/petSteps.ts"
 
  class StepsManager {
 
