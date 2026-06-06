@@ -4,7 +4,8 @@ import { requestsManager } from "../requestsManager.ts";
 import { randomItem } from "../../framework/k6Libs/k6Utils.js";
 
 export class PetSteps {
-  getAvailablePets() {
+   getAvailablePets<T extends object >(stepData: T = {} as T) {
+
     return group("Get Available Pets", function () {
       const resp: any =
       requestsManager.petService.findPetsByStatus("available");
@@ -13,14 +14,15 @@ export class PetSteps {
 
       const pets = JSON.parse(resp.body);
       const randomPet = randomItem(pets);
-      const petId = randomPet.id;
+      const availablePetId:string = randomPet.id;
 
-      console.log(`Found Pet ID: ${petId}`);
-      return petId;
+
+      console.log(`Found Available Pet ID: ${availablePetId}`);
+      return {...stepData, availablePetId};
     });
   }
 
-  getSoldPets() {
+  getSoldPets<T extends object >(stepData: T = {} as T) {
     return group("Get Sold Pets", function () {
       const resp: any =
       requestsManager.petService.findPetsByStatus("sold");
@@ -29,19 +31,20 @@ export class PetSteps {
 
       const pets = JSON.parse(resp.body);
       const randomPet = randomItem(pets);
-      const petId = randomPet.id;
-
-      console.log(`Found Pet ID: ${petId}`);
+      const soldPetId:string = randomPet.id;
 
 
-      return petId;
+      console.log(`Found Sold Pet ID: ${soldPetId}`);
+
+
+      return {...stepData, soldPetId};
 
 
     });
   }
 
 
-  getPendingPets() {
+  getPendingPets<T extends object >(stepData: T = {} as T) {
     return group("Get Pending Pets", function () {
       const resp: any =
       requestsManager.petService.findPetsByStatus("pending");
@@ -50,27 +53,31 @@ export class PetSteps {
 
       const pets = JSON.parse(resp.body);
       const randomPet = randomItem(pets);
-      const petId = randomPet.id;
-      const petName = randomPet.name;
+      const pendingPetId: string = randomPet.id;
+      const pendingPetName:string = randomPet.name;
 
-      console.log(`Found Pet ID: ${petId}`);
-      console.log(`Found Pet Name: ${petName}`);
 
-      return {petId, petName};
+      console.log(`Found Pending Pet ID: ${pendingPetId}`);
+      console.log(`Found Pending Pet Name: ${pendingPetName}`);
+
+      return {...stepData,pendingPetId, pendingPetName};
     });
   }
 
 
- getPetById(petId: string) {
-
+//  getPetById(petId: string) {
+  getPetById<T extends {pendingPetId:string,pendingPetName:string} >(stepData: T) {
+    const {pendingPetId,pendingPetName} = stepData
 
  return group("Get Pet by ID", function () {
 
- const resp: any = requestsManager.petService.findPetById(petId)
-  check(resp, { "status equals 200": (r) => r.status === 200 });
+ const getPetByIdResp: any = requestsManager.petService.findPetById(pendingPetId)
+  check(getPetByIdResp, { "status equals 200": (r) => r.status === 200 });
 
-  console.log(`Found Pet by Id: ${resp.body}`);
+  console.log(`Found Pet by Id: ${getPetByIdResp.body}`);
+  console.log(`Found Pet name is: ${pendingPetName}`);
 
+  return {...stepData, getPetByIdResp};
  })
 
 

@@ -1,9 +1,7 @@
-import {PetSteps} from "./steps/petSteps.ts"
+import { PetSteps } from "./steps/petSteps.ts";
 
- class StepsManager {
+class StepsManager {
+  petSteps: PetSteps = new PetSteps();
+}
 
-petSteps: PetSteps = new PetSteps();
-
- }
-
- export const stepsManager = new StepsManager();
+export const stepsManager = new StepsManager();
