@@ -9,16 +9,16 @@ export const options = {
 export default function () {
 
   const flowName = flow()
-    .step(stepsManager.petSteps.getAvailablePets)
-    .step(stepsManager.petSteps.getPendingPets)
-    .step(stepsManager.petSteps.getSoldPets)
-    .step(stepsManager.petSteps.getPetById)
-    .step(stepsManager.petSteps.getPetById, { pendingPetId: "soldPetId" , pendingPetName: "availablePetId"})
-    .step(stepsManager.petSteps.getAvailablePets)
+    .exec(stepsManager.petSteps.getAvailablePets)
+    .exec(stepsManager.petSteps.getPendingPets)
+    .exec(stepsManager.petSteps.getSoldPets)
+    .exec(stepsManager.petSteps.getPetById)
+    .exec(stepsManager.petSteps.getPetById, { pendingPetId: "soldPetId" , pendingPetName: "availablePetId"})
+    .exec(stepsManager.petSteps.getAvailablePets)
     .result;
 
 }
 
 
 
-//   .step((d) => stepsManager.petSteps.getPetById({ ...d, pendingPetId: d.soldPetId }))
+//   .exec((d) => stepsManager.petSteps.getPetById({ ...d, pendingPetId: d.soldPetId }))exec

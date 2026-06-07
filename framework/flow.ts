@@ -5,7 +5,7 @@ class Flow<T extends object = {}> {
     return new Flow({});
   }
 
-  step<R extends object>(
+  exec<R extends object>(
     fn: (data: T) => R,
     remap?: Partial<Record<keyof T, keyof T>>,
   ): Flow<R> {
@@ -21,7 +21,7 @@ class Flow<T extends object = {}> {
     return new Flow(fn(data));
   }
 
-  get value(): T {
+  get result(): T {
     return this.data;
   }
 }
