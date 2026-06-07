@@ -1,5 +1,5 @@
 import { stepsManager } from "../apps/stepsManager.ts";
-import { Flow } from "../framework/flow.ts";
+import { flow } from "../framework/flow.ts";
 
 export const options = {
   vus: 1,
@@ -8,11 +8,12 @@ export const options = {
 
 export default function () {
 
-  const result = Flow.start()
+  const result = flow()
     .step(stepsManager.petSteps.getAvailablePets)
     .step(stepsManager.petSteps.getPendingPets)
     .step(stepsManager.petSteps.getSoldPets)
     .step(stepsManager.petSteps.getPetById)
+    .step(stepsManager.petSteps.getPetById, { pendingPetId: "soldPetId" , pendingPetName: "availablePetId"})
     .step(stepsManager.petSteps.getAvailablePets)
     .value;
 
