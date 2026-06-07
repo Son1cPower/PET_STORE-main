@@ -8,14 +8,14 @@ export const options = {
 
 export default function () {
 
-  const result = flow()
+  const flowName = flow()
     .step(stepsManager.petSteps.getAvailablePets)
     .step(stepsManager.petSteps.getPendingPets)
     .step(stepsManager.petSteps.getSoldPets)
     .step(stepsManager.petSteps.getPetById)
     .step(stepsManager.petSteps.getPetById, { pendingPetId: "soldPetId" , pendingPetName: "availablePetId"})
     .step(stepsManager.petSteps.getAvailablePets)
-    .value;
+    .result;
 
 }
 
