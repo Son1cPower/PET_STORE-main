@@ -1,3 +1,5 @@
+type Prettify<T> = { [K in keyof T]: T[K] } & {};
+
 class Flow<T extends object = {}> {
   private constructor(private readonly data: T) {}
 
@@ -5,24 +7,14 @@ class Flow<T extends object = {}> {
     return new Flow({});
   }
 
-  exec<R extends object>(
-    fn: (data: T) => R,
-    remap?: Partial<Record<keyof T, keyof T>>,
-  ): Flow<R> {
-    let data = this.data;
-
-    if (remap) {
-      data = { ...this.data };
-      for (const [target, source] of Object.entries(remap)) {
-        (data as any)[target] = this.data[source as keyof T];
-      }
-    }
-
-    return new Flow(fn(data));
+  exec<R extends object>(fn: (data: T) => R): Flow<Prettify<T & R>> {
+    return new Flow({ ...this.data, ...fn(this.data) }) as Flow<
+      Prettify<T & R>
+    >;
   }
 
-  get result(): T {
-    return this.data;
+  get result(): Prettify<T> {
+    return this.data as Prettify<T>;
   }
 }
 
