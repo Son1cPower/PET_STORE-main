@@ -13,15 +13,7 @@ export default function() {
 const availablePet = stepsManager.petSteps.getAvailablePets();
 const pendingPet = stepsManager.petSteps.getPendingPets(availablePet);
 const soldPet = stepsManager.petSteps.getSoldPets(pendingPet);
-const petById = stepsManager.petSteps.getPetById(soldPet);
-
-
-
-
-
-
-const petById2 = stepsManager.petSteps.getPetById({...petById, pendingPetId: petById.soldPetId});
-
+const petById = stepsManager.petSteps.getPetById("pendingPetId")(soldPet);
 
 
 }

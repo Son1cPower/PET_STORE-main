@@ -12,13 +12,8 @@ export default function () {
     .exec(stepsManager.petSteps.getAvailablePets)
     .exec(stepsManager.petSteps.getPendingPets)
     .exec(stepsManager.petSteps.getSoldPets)
-    .exec(stepsManager.petSteps.getPetById)
-    .exec(stepsManager.petSteps.getPetById, { pendingPetId: "soldPetId" , pendingPetName: "availablePetId"})
+    .exec(stepsManager.petSteps.getPetById("pendingPetId"))
     .exec(stepsManager.petSteps.getAvailablePets)
     .result;
 
 }
-
-
-
-//   .exec((d) => stepsManager.petSteps.getPetById({ ...d, pendingPetId: d.soldPetId }))exec

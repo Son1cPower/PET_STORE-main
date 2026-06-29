@@ -54,20 +54,20 @@ export class PetSteps {
     });
   }
 
-  getPetById<T extends { pendingPetId: string; pendingPetName: string }>(
-    stepData: T,
-  ) {
-    const { pendingPetId, pendingPetName } = stepData;
+  getPetById<K extends string>(idKey: K) {
+    return function <T extends Record<K, string>>(stepData: T) {
+      return group("Get Pet by ID", function () {
+        const petID = stepData[idKey];
 
-    return group("Get Pet by ID", function () {
-      const getPetByIdResp: any =
-        requestsManager.petService.findPetById(pendingPetId);
-      check(getPetByIdResp, { "status equals 200": (r) => r.status === 200 });
+        const getPetByIdResp: any =
+          requestsManager.petService.findPetById(petID);
+        check(getPetByIdResp, { "status equals 200": (r) => r.status === 200 });
 
-      console.log(`Found Pet by Id: ${getPetByIdResp.body}`);
-      console.log(`Found Pet name is: ${pendingPetName}`);
+        console.log(`Found Pet by Id: ${getPetByIdResp.body}`);
+        console.log(`Used Pet ID: ${petID}`);
 
-      return { ...stepData, getPetByIdResp };
-    });
+        return { ...stepData, getPetByIdResp };
+      });
+    };
   }
 }
